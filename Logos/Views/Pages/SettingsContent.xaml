@@ -6,7 +6,7 @@
         <TextBlock Style="{StaticResource Section}" Text="外觀"/>
         <Border Style="{StaticResource Card}">
             <DockPanel>
-                <TextBlock Style="{StaticResource Glyph}" Text="&#xE790;"/>
+                <Image Style="{StaticResource ColorIcon}" Source="{StaticResource ThemeIcon}"/>
                 <TextBlock Text="應用程式佈景主題" VerticalAlignment="Center"/>
                 <ComboBox Width="180" HorizontalAlignment="Right" AutomationProperties.Name="應用程式佈景主題"
                           SelectedValuePath="Tag" SelectedValue="{Binding Settings.Theme, Mode=TwoWay}">
@@ -19,7 +19,7 @@
         <TextBlock Style="{StaticResource Section}" Text="投影與繪圖"/>
         <Border Style="{StaticResource Card}">
             <DockPanel>
-                <TextBlock Style="{StaticResource Glyph}" Text="&#xE7F4;"/>
+                <Image Style="{StaticResource ColorIcon}" Source="{StaticResource MonitorIcon}"/>
                 <TextBlock Text="顯示器" VerticalAlignment="Center"/>
                 <ComboBox x:Name="MonitorList" HorizontalAlignment="Right" Width="240"
                           AutomationProperties.Name="顯示器" DisplayMemberPath="Label" SelectedValuePath="Id"
@@ -28,8 +28,11 @@
         </Border>
         <TextBlock Style="{StaticResource Section}" Text="剪貼簿"/>
         <Border Style="{StaticResource Card}" Padding="18,5">
-            <CheckBox Style="{StaticResource Switch}" Content="自動顯示經節後清除剪貼簿"
-                      IsChecked="{Binding Settings.ClearClipboard}"/>
+            <DockPanel>
+                <Image Style="{StaticResource ColorIcon}" Source="{StaticResource ClipboardIcon}"/>
+                <CheckBox Style="{StaticResource Switch}" Content="自動顯示經節後清除剪貼簿"
+                          IsChecked="{Binding Settings.ClearClipboard}"/>
+            </DockPanel>
         </Border>
     </StackPanel>
 </UserControl>

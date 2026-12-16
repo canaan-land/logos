@@ -7,7 +7,7 @@
         <Border Style="{StaticResource Card}">
             <StackPanel>
                 <DockPanel>
-                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE790;"/>
+                    <Image Style="{StaticResource ColorIcon}" Source="{StaticResource PaletteIcon}"/>
                     <TextBlock Text="畫筆色彩" VerticalAlignment="Center"/>
                     <ComboBox HorizontalAlignment="Right" Width="200" AutomationProperties.Name="畫筆色彩"
                               ItemsSource="{Binding Source={StaticResource Colors}}" ItemTemplate="{StaticResource ColorItem}"
@@ -15,7 +15,7 @@
                 </DockPanel>
                 <Separator Margin="0,14"/>
                 <DockPanel>
-                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE8A4;"/>
+                    <Image Style="{StaticResource ColorIcon}" Source="{StaticResource WeightIcon}"/>
                     <TextBlock Text="畫筆寬度" VerticalAlignment="Center"/>
                     <TextBlock Text="{Binding Settings.PenWidth}" DockPanel.Dock="Right"
                                Width="38" TextAlignment="Right" VerticalAlignment="Center"/>

@@ -4,13 +4,47 @@
              xmlns:local="clr-namespace:Logos" Loaded="TextContent_Loaded">
     <UserControl.Resources>
         <ObjectDataProvider x:Key="Fonts" ObjectType="{x:Type local:InstalledFonts}" MethodName="GetList"/>
-        <Style x:Key="FormatGlyph" TargetType="TextBlock" BasedOn="{StaticResource Glyph}">
+        <Style x:Key="FormatIcon" TargetType="Image" BasedOn="{StaticResource ColorIcon}">
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Height" Value="18"/>
             <Setter Property="Margin" Value="0"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
-                    <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
-                </DataTrigger>
-            </Style.Triggers>
+        </Style>
+        <!-- Keep the icon on a neutral surface, even when the accent matches its color. -->
+        <Style x:Key="FormatButton" TargetType="ToggleButton">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Tile" CornerRadius="4" BorderThickness="1"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                            <Grid>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Border x:Name="Active" Visibility="Hidden" Width="16" Height="3"
+                                        VerticalAlignment="Bottom" CornerRadius="1.5"
+                                        Background="{DynamicResource AccentFillColorDefaultBrush}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Tile" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Active" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </UserControl.Resources>
     <StackPanel>
@@ -42,7 +76,7 @@
                     <Button DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="貼上 theWord 經節"
                             Command="{Binding PasteCommand}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE77F;"/>
+                            <Image Style="{StaticResource ColorIcon}" Source="{StaticResource ClipboardIcon}"/>
                             <TextBlock Text="貼上經節"/>
                         </StackPanel>
                     </Button>
@@ -107,17 +141,17 @@
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,8,0">
-                        <ToggleButton ToolTip="粗體" AutomationProperties.Name="粗體" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
+                        <ToggleButton ToolTip="粗體" AutomationProperties.Name="粗體" Style="{StaticResource FormatButton}"
                                       IsChecked="{Binding Settings.FontBold}">
-                            <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DD;"/>
+                            <Image Style="{StaticResource FormatIcon}" Source="{StaticResource BoldIcon}"/>
                         </ToggleButton>
-                        <ToggleButton ToolTip="斜體" AutomationProperties.Name="斜體" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
+                        <ToggleButton ToolTip="斜體" AutomationProperties.Name="斜體" Style="{StaticResource FormatButton}"
                                       IsChecked="{Binding Settings.FontItalic}">
-                            <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DB;"/>
+                            <Image Style="{StaticResource FormatIcon}" Source="{StaticResource ItalicIcon}"/>
                         </ToggleButton>
-                        <ToggleButton ToolTip="底線" AutomationProperties.Name="底線" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
+                        <ToggleButton ToolTip="底線" AutomationProperties.Name="底線" Style="{StaticResource FormatButton}"
                                       IsChecked="{Binding Settings.FontUnderline}">
-                            <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DC;"/>
+                            <Image Style="{StaticResource FormatIcon}" Source="{StaticResource UnderlineIcon}"/>
                         </ToggleButton>
                     </StackPanel>
                     <StackPanel Grid.Column="3">

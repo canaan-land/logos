@@ -5,7 +5,7 @@
     <StackPanel>
         <Border Style="{StaticResource Card}" Padding="24">
             <StackPanel Orientation="Horizontal">
-                <Image Source="/Logos;component/Resources/Images/logos.png" Width="72" Height="72"/>
+                <Image Source="/Logos;component/Resources/Images/logos.png" RenderOptions.BitmapScalingMode="HighQuality" Width="72" Height="72"/>
                 <StackPanel VerticalAlignment="Center" Margin="20,0,0,0">
                     <TextBlock Text="{Binding ProductName}" FontSize="24" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding ProductVersion, StringFormat=版本 {0}}" Margin="0,4,0,0"

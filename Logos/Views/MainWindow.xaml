@@ -15,7 +15,7 @@
             <Setter Property="Height" Value="32"/>
             <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
             <Setter Property="FontSize" Value="10"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="#3689D6"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}"/>
             <Setter Property="Template">
@@ -53,7 +53,7 @@
         </Border>
         <DockPanel Margin="12,12,12,0">
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,10,0,24">
-                <Image Source="/Logos;component/Resources/Images/logos.png" Width="40" Height="40"/>
+                <Image Source="/Logos;component/Resources/Images/logos.png" RenderOptions.BitmapScalingMode="HighQuality" Width="40" Height="40"/>
                 <TextBlock Text="{Binding ProductName}" Margin="12,0,0,0" VerticalAlignment="Center"
                            FontSize="22" FontWeight="SemiBold"/>
             </StackPanel>
@@ -89,7 +89,7 @@
                                                     HorizontalAlignment="Left" Visibility="Hidden"
                                                     Background="{DynamicResource AccentFillColorDefaultBrush}"/>
                                             <StackPanel Orientation="Horizontal" Margin="16,0" VerticalAlignment="Center">
-                                                <TextBlock Style="{StaticResource Glyph}" Text="{TemplateBinding Tag}"/>
+                                                <Image Style="{StaticResource ColorIcon}" Source="{TemplateBinding Tag}"/>
                                                 <ContentPresenter/>
                                             </StackPanel>
                                         </Grid>
@@ -108,10 +108,10 @@
                         </Setter>
                     </Style>
                 </ListBox.ItemContainerStyle>
-                <ListBoxItem x:Name="TextItem" DataContext="{x:Static local:PageId.Text}" Tag="&#xE8D2;" Content="文字"/>
-                <ListBoxItem Grid.Row="1" DataContext="{x:Static local:PageId.Draw}" Tag="&#xED63;" Content="繪圖"/>
-                <ListBoxItem Grid.Row="3" DataContext="{x:Static local:PageId.Settings}" Tag="&#xE713;" Content="設定"/>
-                <ListBoxItem Grid.Row="4" DataContext="{x:Static local:PageId.About}" Tag="&#xE946;" Content="關於"/>
+                <ListBoxItem x:Name="TextItem" DataContext="{x:Static local:PageId.Text}" Tag="{StaticResource TextIcon}" Content="文字"/>
+                <ListBoxItem Grid.Row="1" DataContext="{x:Static local:PageId.Draw}" Tag="{StaticResource DrawIcon}" Content="繪圖"/>
+                <ListBoxItem Grid.Row="3" DataContext="{x:Static local:PageId.Settings}" Tag="{StaticResource SettingsIcon}" Content="設定"/>
+                <ListBoxItem Grid.Row="4" DataContext="{x:Static local:PageId.About}" Tag="{StaticResource AboutIcon}" Content="關於"/>
             </ListBox>
         </DockPanel>
         <DockPanel Grid.Column="1" Margin="1,0,0,0">
@@ -128,6 +128,7 @@
             <Button Click="MaximizeRestore_Click">
                 <Button.Style>
                     <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+                        <Setter Property="Foreground" Value="#129A8A"/>
                         <Setter Property="Content" Value="&#xE922;"/>
                         <Setter Property="ToolTip" Value="最大化"/>
                         <Style.Triggers>
@@ -142,6 +143,7 @@
             <Button Content="&#xE8BB;" ToolTip="關閉" Click="Close_Click">
                 <Button.Style>
                     <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+                        <Setter Property="Foreground" Value="#E55358"/>
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter Property="Background" Value="#C42B1C"/>

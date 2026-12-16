@@ -1,0 +1,189 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Shared 24-unit artwork. Transparent bounds keep optical sizes consistent. -->
+    <Style x:Key="ColorIcon" TargetType="Image">
+        <Setter Property="Width" Value="20"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Margin" Value="0,0,12,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="IsHitTestVisible" Value="False"/>
+    </Style>
+    <LinearGradientBrush x:Key="IconBlue" StartPoint="0.2,0" EndPoint="0.8,1">
+        <GradientStop Color="#55D9FF" Offset="0"/>
+        <GradientStop Color="#147DEF" Offset="0.55"/>
+        <GradientStop Color="#3049CC" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IconViolet" StartPoint="0.2,0" EndPoint="0.8,1">
+        <GradientStop Color="#C3A1FF" Offset="0"/>
+        <GradientStop Color="#8855F6" Offset="0.55"/>
+        <GradientStop Color="#5128B6" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IconGold" StartPoint="0.2,0" EndPoint="0.8,1">
+        <GradientStop Color="#FFDB56" Offset="0"/>
+        <GradientStop Color="#FF9B24" Offset="0.55"/>
+        <GradientStop Color="#E2590F" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IconRose" StartPoint="0.2,0" EndPoint="0.8,1">
+        <GradientStop Color="#FF929F" Offset="0"/>
+        <GradientStop Color="#F94876" Offset="0.55"/>
+        <GradientStop Color="#BE1569" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IconTeal" StartPoint="0.2,0" EndPoint="0.8,1">
+        <GradientStop Color="#59F0CE" Offset="0"/>
+        <GradientStop Color="#00AFAB" Offset="0.55"/>
+        <GradientStop Color="#026995" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IconMetal" StartPoint="0.2,0" EndPoint="0.8,1">
+        <GradientStop Color="#DDEAF4" Offset="0"/>
+        <GradientStop Color="#9BADBF" Offset="0.55"/>
+        <GradientStop Color="#516480" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IconPaper" StartPoint="0.2,0" EndPoint="0.8,1">
+        <GradientStop Color="#FFFFFF" Offset="0"/>
+        <GradientStop Color="#E0F3FF" Offset="0.55"/>
+        <GradientStop Color="#9ACBFA" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="IconNight" StartPoint="0.2,0" EndPoint="0.8,1">
+        <GradientStop Color="#6176F8" Offset="0"/>
+        <GradientStop Color="#493BC0" Offset="0.55"/>
+        <GradientStop Color="#322276" Offset="1"/>
+    </LinearGradientBrush>
+
+    <DrawingImage x:Key="TextIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconBlue}" Geometry="M8,1 h12 q3,0 3,3 v15 q0,3 -3,3 h-12 q-3,0 -3,-3 v-15 q0,-3 3,-3 Z"/>
+                <GeometryDrawing Brush="#B9EFFF" Geometry="M9.85,5 h9.3 q0.85,0 0.85,0.85 v0 q0,0.85 -0.85,0.85 h-9.3 q-0.85,0 -0.85,-0.85 v-0 q0,-0.85 0.85,-0.85 Z M10.85,10 h8.3 q0.85,0 0.85,0.85 v0 q0,0.85 -0.85,0.85 h-8.3 q-0.85,0 -0.85,-0.85 v-0 q0,-0.85 0.85,-0.85 Z M10.85,15 h8.3 q0.85,0 0.85,0.85 v0 q0,0.85 -0.85,0.85 h-8.3 q-0.85,0 -0.85,-0.85 v-0 q0,-0.85 0.85,-0.85 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconNight}" Geometry="M4,7 h9 q3,0 3,3 v10 q0,3 -3,3 h-9 q-3,0 -3,-3 v-10 q0,-3 3,-3 Z"/>
+                <GeometryDrawing Brush="White" Geometry="M4 10 H13 V12 H9.6 V20 H7.4 V12 H4Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="DrawIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconViolet}" Geometry="M1 19 C1 16 5 13 9 15 L16 19 C19 21 22 18 23 17 C23 22 19 24 15 23 L8 20 C5 19 4 19 1 21Z"/>
+                <GeometryDrawing Brush="{StaticResource IconGold}" Geometry="M5 13 L16 2 Q18 0 20 2 L22 4 Q24 6 22 8 L11 19 L4 20 Z"/>
+                <GeometryDrawing Brush="#FFDF9E" Geometry="M5 13 L11 19 L3 21 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconNight}" Geometry="M3.9 17.5 L6.5 20.1 L3 21 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconRose}" Geometry="M16 2 Q18 0 20 2 L22 4 Q24 6 22 8 L21 9 L15 3Z"/>
+                <GeometryDrawing Brush="{StaticResource IconPaper}" Geometry="M15 3 L21 9 L19.4 10.6 L13.4 4.6Z"/>
+                <GeometryDrawing Brush="#FFF2AD" Geometry="M6 13 L13.4 5.6 L14.7 6.9 L7.3 14.3Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="SettingsIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconMetal}" Geometry="M20.3,8.6 L20.9,9.6 L23.6,10.0 L23.6,14.0 L20.9,14.4 L20.3,15.4 L20.0,16.6 L21.7,18.8 L18.8,21.7 L16.6,20.0 L15.4,20.3 L14.4,20.9 L14.0,23.6 L10.0,23.6 L9.6,20.9 L8.6,20.3 L7.4,20.0 L5.2,21.7 L2.3,18.8 L4.0,16.6 L3.7,15.4 L3.1,14.4 L0.4,14.0 L0.4,10.0 L3.1,9.6 L3.7,8.6 L4.0,7.4 L2.3,5.2 L5.2,2.3 L7.4,4.0 L8.6,3.7 L9.6,3.1 L10.0,0.4 L14.0,0.4 L14.4,3.1 L15.4,3.7 L16.6,4.0 L18.8,2.3 L21.7,5.2 L20.0,7.4Z"/>
+                <GeometryDrawing Brush="#435571" Geometry="M5.4,12 a6.6,6.6 0 1 1 13.2,0 a6.6,6.6 0 1 1 -13.2,0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconPaper}" Geometry="M6.3,12 a5.7,5.7 0 1 1 11.4,0 a5.7,5.7 0 1 1 -11.4,0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconBlue}" Geometry="M7.35,12 a4.65,4.65 0 1 1 9.3,0 a4.65,4.65 0 1 1 -9.3,0Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="AboutIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconBlue}" Geometry="M0.5999999999999996,12 a11.4,11.4 0 1 1 22.8,0 a11.4,11.4 0 1 1 -22.8,0Z"/>
+                <GeometryDrawing Brush="White" Geometry="M10.5,6.5 a1.5,1.5 0 1 1 3,0 a1.5,1.5 0 1 1 -3,0Z M12,10 h0 q1.3,0 1.3,1.3 v5.9 q0,1.3 -1.3,1.3 h-0 q-1.3,0 -1.3,-1.3 v-5.9 q0,-1.3 1.3,-1.3 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="PaletteIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconRose}" Geometry="M12 1C5 1 1 6 1 12S6 23 12 23C17 23 14 18 17 17C20 16 23 17 23 11C23 5 18 1 12 1Z M6.8,16 a2.2,2.2 0 1 1 4.4,0 a2.2,2.2 0 1 1 -4.4,0Z"/>
+                <GeometryDrawing Brush="#FFEF80" Geometry="M3.9,9 a2.1,2.1 0 1 1 4.2,0 a2.1,2.1 0 1 1 -4.2,0Z"/>
+                <GeometryDrawing Brush="#6AF8CF" Geometry="M9.85,5.8 a2.15,2.15 0 1 1 4.3,0 a2.15,2.15 0 1 1 -4.3,0Z"/>
+                <GeometryDrawing Brush="#77D8FF" Geometry="M15.9,9 a2.1,2.1 0 1 1 4.2,0 a2.1,2.1 0 1 1 -4.2,0Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="WeightIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconBlue}" Geometry="M3,2 h18 q1,0 1,1 v0 q0,1 -1,1 h-18 q-1,0 -1,-1 v-0 q0,-1 1,-1 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconViolet}" Geometry="M4,8 h16 q2,0 2,2 v0 q0,2 -2,2 h-16 q-2,0 -2,-2 v-0 q0,-2 2,-2 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconRose}" Geometry="M5,16 h14 q3,0 3,3 v0 q0,3 -3,3 h-14 q-3,0 -3,-3 v-0 q0,-3 3,-3 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="ThemeIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconNight}" Geometry="M1,12 a11,11 0 1 1 22,0 a11,11 0 1 1 -22,0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconGold}" Geometry="M12 1 A11 11 0 0 0 12 23 Z"/>
+                <GeometryDrawing Brush="#FFFADE" Geometry="M12 6 A6 6 0 0 0 12 18Z"/>
+                <GeometryDrawing Brush="{StaticResource IconPaper}" Geometry="M16 6 Q13 13 20 14 Q17 19 12 18 L12 6 Q14 5.5 16 6Z"/>
+                <GeometryDrawing Brush="White" Geometry="M19 5 L19.7 7.2 L22 8 L19.7 8.8 L19 11 L18.3 8.8 L16 8 L18.3 7.2Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="MonitorIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconMetal}" Geometry="M9 16H15L16 21H19V23H5V21H8Z"/>
+                <GeometryDrawing Brush="#436083" Geometry="M3,2 h18 q3,0 3,3 v11 q0,3 -3,3 h-18 q-3,0 -3,-3 v-11 q0,-3 3,-3 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconBlue}" Geometry="M3.1,3.5 h17.8 q1.6,0 1.6,1.6 v10.8 q0,1.6 -1.6,1.6 h-17.8 q-1.6,0 -1.6,-1.6 v-10.8 q0,-1.6 1.6,-1.6 Z"/>
+                <GeometryDrawing Brush="#90DAFF" Geometry="M1.5 15 Q11 2 22.5 10 Q14 7 6 17.5 H3 Q1.5 17.5 1.5 15Z"/>
+                <GeometryDrawing Brush="{StaticResource IconViolet}" Geometry="M7 17.5 Q14 7 22.5 12 V16 Q22.5 17.5 21 17.5Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="ClipboardIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconGold}" Geometry="M5,3 h11 q3,0 3,3 v14 q0,3 -3,3 h-11 q-3,0 -3,-3 v-14 q0,-3 3,-3 Z"/>
+                <GeometryDrawing Brush="#FFF8DB" Geometry="M5.2,5 h10.6 q1,0 1,1 v13.7 q0,1 -1,1 h-10.6 q-1,0 -1,-1 v-13.7 q0,-1 1,-1 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconMetal}" Geometry="M8,1 h5 q2,0 2,2 v1.5 q0,2 -2,2 h-5 q-2,0 -2,-2 v-1.5 q0,-2 2,-2 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconBlue}" Geometry="M12.3,9 h7.9 q2.3,0 2.3,2.3 v9.4 q0,2.3 -2.3,2.3 h-7.9 q-2.3,0 -2.3,-2.3 v-9.4 q0,-2.3 2.3,-2.3 Z"/>
+                <GeometryDrawing Brush="White" Geometry="M13.25,12.5 h6 q0.75,0 0.75,0.75 v0 q0,0.75 -0.75,0.75 h-6 q-0.75,0 -0.75,-0.75 v-0 q0,-0.75 0.75,-0.75 Z M13.25,16 h3.5 q0.75,0 0.75,0.75 v0 q0,0.75 -0.75,0.75 h-3.5 q-0.75,0 -0.75,-0.75 v-0 q0,-0.75 0.75,-0.75 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="BoldIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconBlue}" Geometry="M4 2H13C21 2 21 10 17 11.5C23 14 21 22 14 22H4Z M8.5 5.6V10H13C16 10 16 5.6 13 5.6Z M8.5 13.5V18.4H14C17 18.4 17 13.5 14 13.5Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="ItalicIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconViolet}" Geometry="M10 2H22L21 5H17L11 19H15L14 22H2L3 19H7L13 5H9Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="UnderlineIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0 0H24V24H0Z"/>
+                <GeometryDrawing Brush="{StaticResource IconTeal}" Geometry="M4 2H8V11C8 16 16 16 16 11V2H20V11C20 21 4 21 4 11Z M4.25,20 h15.5 q1.25,0 1.25,1.25 v0 q0,1.25 -1.25,1.25 h-15.5 q-1.25,0 -1.25,-1.25 v-0 q0,-1.25 1.25,-1.25 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>
