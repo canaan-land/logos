@@ -2,14 +2,14 @@
 using NHotkey.Wpf;
 using System;
 using System.IO;
-using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
+using System.Windows.Interop;
 using WK.Libraries.SharpClipboardNS;
 
 namespace Logos
@@ -22,31 +22,6 @@ namespace Logos
         public static string ProductName => Application.ResourceAssembly.GetName().Name;
         public static string ProductVersion => Application.ResourceAssembly.GetName().Version.ToString(3);
         public static string ProductCopyright => Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyCopyrightAttribute>().Copyright;
-        public string MenuItemTextName
-        {
-            get
-            {
-                var sp = MenuItemText.Content as StackPanel;
-                return sp.Children.OfType<TextBlock>().First().Text;
-            }
-        }
-        public string MenuItemDrawName
-        {
-            get
-            {
-                var sp = MenuItemDraw.Content as StackPanel;
-                return sp.Children.OfType<TextBlock>().First().Text;
-            }
-        }
-        public string MenuItemAboutName
-        {
-            get
-            {
-                var sp = MenuItemAbout.Content as StackPanel;
-                return sp.Children.OfType<TextBlock>().First().Text;
-            }
-        }
-
         private readonly DisplayData displayData = new();
         private readonly SharpClipboard clipboard = new();
         private readonly string strJsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "LOGOS.json");
@@ -55,8 +30,9 @@ namespace Logos
 
         public MainWindow()
         {
-            SourceChord.FluentWPF.ResourceDictionaryEx.GlobalTheme = SourceChord.FluentWPF.ElementTheme.Dark;
-
+            PasteCommand = new RelayCommand(PasteTheWord);
+            DrawCommand = new RelayCommand(StartDraw);
+            PreviewMouseWheel += Slider_MouseWheel;
             InitializeComponent();
 
             if (File.Exists(strJsonPath))
@@ -71,9 +47,35 @@ namespace Logos
             clipboard.ClipboardChanged += ClipboardChanged;
         }
 
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            // Keep the non-client frame under DWM control even with a custom caption.
+            const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
+            const int DWMWCP_ROUND = 2;
+            int preference = DWMWCP_ROUND;
+            DwmSetWindowAttribute(new WindowInteropHelper(this).Handle,
+                DWMWA_WINDOW_CORNER_PREFERENCE, ref preference, sizeof(int));
+        }
+
+        private void Minimize_Click(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
+
+        private void MaximizeRestore_Click(object sender, RoutedEventArgs e)
+        {
+            if (WindowState == WindowState.Maximized)
+                SystemCommands.RestoreWindow(this);
+            else
+                SystemCommands.MaximizeWindow(this);
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e) => SystemCommands.CloseWindow(this);
+
         private void MenuList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            var list = sender as ListView;
+            var list = sender as ListBox;
 
             ContentArea.Content =
                 list.SelectedIndex switch
@@ -85,25 +87,17 @@ namespace Logos
                 };
         }
 
-        private void MenuItem_MouseMove(object sender, MouseEventArgs e)
+        private static void Slider_MouseWheel(object sender, MouseWheelEventArgs e)
         {
-            Control item = sender as Control;
-            Point point = Mouse.GetPosition(item);
-            RadialGradientBrush radialGradient = new()
-            {
-                GradientOrigin = new Point(point.X / item.ActualWidth, point.Y / item.ActualHeight),
-                RadiusX = 1.0,
-                RadiusY = 1.0
-            };
-            radialGradient.Center = radialGradient.GradientOrigin;
-            radialGradient.GradientStops.Add(new GradientStop(Color.FromArgb(0xC0, 0x6D, 0x6D, 0x6D), 0.0));
-            radialGradient.GradientStops.Add(new GradientStop(Color.FromArgb(0xC0, 0x42, 0x42, 0x42), 1.0));
-            item.Background = radialGradient;
-        }
+            if (e.OriginalSource is not DependencyObject element) return;
+            while (element is System.Windows.Media.Visual && element is not Slider)
+                element = System.Windows.Media.VisualTreeHelper.GetParent(element);
 
-        private void MenuItem_MouseLeave(object sender, MouseEventArgs e)
-        {
-            (sender as Control).Background = null;
+            if (element is Slider { IsEnabled: true } slider)
+            {
+                slider.SetCurrentValue(Slider.ValueProperty, slider.Value + Math.Sign(e.Delta) * slider.SmallChange);
+                e.Handled = true;
+            }
         }
 
         private DisplayWindow displayWindow;
@@ -127,7 +121,7 @@ namespace Logos
             displayWindow = null;
         }
 
-        public ICommand PasteCommand => new RelayCommand(PasteTheWord);
+        public ICommand PasteCommand { get; }
 
         private void PasteTheWord()
         {
@@ -150,7 +144,7 @@ namespace Logos
             } while (false);
         }
 
-        public ICommand DrawCommand => new RelayCommand(StartDraw);
+        public ICommand DrawCommand { get; }
 
         private DrawWindow drawWindow;
         private void StartDraw()
@@ -207,8 +201,7 @@ namespace Logos
 
         private void ShowDialog(string text)
         {
-            DialogText.Text = text;
-            Dialog.IsOpen = true;
+            MessageBox.Show(this, text, ProductName, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

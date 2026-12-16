@@ -1,76 +1,65 @@
 ﻿<UserControl x:Class="Logos.DrawContent"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters;assembly=MaterialDesignThemes.Wpf"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Logos"
-             mc:Ignorable="d" 
-             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
-             d:DataContext="{d:DesignInstance Type=local:DisplayData}"
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid Background="Black">
-        <DockPanel>
-            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
-                <TextBlock Text="{Binding Path=MenuItemDrawName}" Foreground="{StaticResource MaterialDesign.Brush.Badged.DarkForeground}" FontSize="30" Margin="20,40,10,10" VerticalAlignment="Center" FontFamily="微軟正黑體"/>
+             xmlns:local="clr-namespace:Logos">
+    <StackPanel>
+        <TextBlock Style="{StaticResource Section}" Text="畫筆設定"/>
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE790;"/>
+                    <TextBlock Text="畫筆色彩" VerticalAlignment="Center"/>
+                    <ComboBox HorizontalAlignment="Right" Width="200" AutomationProperties.Name="畫筆色彩"
+                              ItemsSource="{Binding Source={StaticResource Colors}}" ItemTemplate="{StaticResource ColorItem}"
+                              SelectedItem="{Binding MainDisplayData.DrawPenColor}"/>
+                </DockPanel>
+                <Separator Margin="0,14"/>
+                <DockPanel>
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE8A4;"/>
+                    <TextBlock Text="畫筆寬度" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding MainDisplayData.DrawPenWidth}" DockPanel.Dock="Right"
+                               Width="38" TextAlignment="Right" VerticalAlignment="Center"/>
+                    <Slider Minimum="2" Maximum="50" SmallChange="1" LargeChange="1" AutoToolTipPlacement="TopLeft"
+                            IsSnapToTickEnabled="True" AutomationProperties.Name="畫筆寬度" MaxWidth="360"
+                            Margin="40,0,0,0" VerticalAlignment="Center" Value="{Binding MainDisplayData.DrawPenWidth}"/>
+                </DockPanel>
             </StackPanel>
-            <StackPanel Orientation="Horizontal">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="20,0,20,20">
-                    <StackPanel Orientation="Vertical">
-                        <ComboBox x:Name="DrawColorComboBox" FontSize="15" FontFamily="微軟正黑體" Width="150"
-                                  Foreground="{StaticResource MaterialDesign.Brush.Badged.DarkForeground}"
-                                  materialDesign:HintAssist.Hint="筆刷色彩"
-                                  Style="{StaticResource MaterialDesignFloatingHintComboBox}"
-                                  HorizontalAlignment="Left"
-                                  Text="{Binding Path=MainDisplayData.DrawPenColor, Mode=TwoWay}" Margin="0,0,0,25">
-                            <ComboBox.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <VirtualizingStackPanel/>
-                                </ItemsPanelTemplate>
-                            </ComboBox.ItemsPanel>
-                            <ComboBox.Resources>
-                                <ObjectDataProvider x:Key="ColorProvider" ObjectType="{x:Type local:ColorHelper}" MethodName="GetList"/>
-                            </ComboBox.Resources>
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Rectangle Height="20" Width="20" Margin="0,0,10,0"
-                                                   Fill="{Binding Converter={local:StringToSolidColorBrush}}"/>
-                                        <TextBlock Text="{Binding}" Foreground="{StaticResource MaterialDesign.Brush.Badged.DarkForeground}"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                            <ComboBox.ItemsSource>
-                                <Binding Source="{StaticResource ColorProvider}"/>
-                            </ComboBox.ItemsSource>
-                        </ComboBox>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="筆刷寬度：" FontSize="15" FontFamily="微軟正黑體" Foreground="{StaticResource MaterialDesign.Brush.Badged.DarkForeground}"/>
-                            <TextBlock Text="{Binding ElementName=PenWidthSlider, Path=Value}" FontSize="15" FontFamily="微軟正黑體" Foreground="{StaticResource MaterialDesign.Brush.Badged.DarkForeground}"/>
-                        </StackPanel>    
-                        <Slider x:Name="PenWidthSlider" Style="{StaticResource MahApps.Styles.Slider.Win10}"
-                                AutoToolTipPlacement="TopLeft" Minimum="2" Maximum="50"
-                                SmallChange="1" LargeChange="1" IsSnapToTickEnabled="True"
-                                mah:SliderHelper.ChangeValueBy="SmallChange"
-                                mah:SliderHelper.EnableMouseWheel="MouseHover"
-                                Width="300" TickFrequency="1" TickPlacement="BottomRight"
-                                Value="{Binding Path=MainDisplayData.DrawPenWidth, Mode=TwoWay}" Margin="0,0,0,25"/>
-                        <TextBlock Text="筆刷預覽" FontSize="15" FontFamily="微軟正黑體" Foreground="{StaticResource MaterialDesign.Brush.Badged.DarkForeground}" Margin="0,0,0,10"/>
-                        <Grid x:Name="DrawPreview" Width="100" Height="100" Background="White"
-                              HorizontalAlignment="Left" Margin="0,0,0,25">
-                            <Ellipse Fill="{Binding Path=MainDisplayData.DrawPenColor, Converter={local:StringToSolidColorBrush}}"
-                                     Width="{Binding Path=MainDisplayData.DrawPenWidth}"
-                                     Height="{Binding Path=MainDisplayData.DrawPenWidth}"
-                                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Grid>
-                        <Button x:Name="DrawButton" Content="開始繪圖" FontSize="15" FontFamily="微軟正黑體"
-                                Width="100" HorizontalAlignment="Left"
-                                Style="{StaticResource MaterialDesignFlatDarkBgButton}" Command="{Binding Path=DrawCommand}"
-                                IsEnabled="{Binding Path=MainDisplayData.IsTextDisplay, Converter={x:Static converters:NotConverter.Instance}}" Cursor="Hand"/>
-                    </StackPanel>                    
-                </ScrollViewer>
+        </Border>
+        <TextBlock Style="{StaticResource Section}" Text="畫筆預覽"/>
+        <DockPanel>
+            <Border Style="{StaticResource Card}" Background="White" Width="100" Height="100"
+                    DockPanel.Dock="Left" Margin="0,0,20,0" CornerRadius="0" Padding="0">
+                <Ellipse Fill="{Binding MainDisplayData.DrawPenColor}"
+                         Stroke="#40000000" StrokeThickness="0.5"
+                         Width="{Binding MainDisplayData.DrawPenWidth}" Height="{Binding MainDisplayData.DrawPenWidth}"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+                <Grid HorizontalAlignment="Left">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding MainDisplayData.IsTextDisplay}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Button Style="{DynamicResource AccentButtonStyle}" MinWidth="128" MinHeight="36"
+                            Command="{Binding DrawCommand}" Content="開始繪圖"/>
+                </Grid>
+                <TextBlock Margin="0,9,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="按 Esc 結束繪圖"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding MainDisplayData.IsTextDisplay}" Value="True">
+                                    <Setter Property="Text" Value="請先按 Esc 隱藏文字，再開始繪圖"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
             </StackPanel>
         </DockPanel>
-    </Grid>
+    </StackPanel>
 </UserControl>
