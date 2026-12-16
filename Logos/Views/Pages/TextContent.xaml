@@ -23,14 +23,14 @@
                 </DockPanel>
                 <DockPanel>
                     <ToggleButton x:Name="DisplayButton" DockPanel.Dock="Right" Margin="8,0,0,0" MinWidth="92" VerticalAlignment="Center"
-                                  IsChecked="{Binding MainDisplayData.IsTextDisplay, Mode=TwoWay}"
-                                  Checked="DisplayButton_Checked" Unchecked="DisplayButton_Unchecked">
+                                  IsChecked="{Binding IsTextDisplay, Mode=OneWay}"
+                                  Command="{Binding ToggleDisplayCommand}">
                         <TextBlock>
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Text" Value="顯示文字"/>
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding MainDisplayData.IsTextDisplay}" Value="True">
+                                        <DataTrigger Binding="{Binding IsTextDisplay}" Value="True">
                                             <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
                                             <Setter Property="Text" Value="隱藏文字"/>
                                         </DataTrigger>
@@ -47,12 +47,16 @@
                         </StackPanel>
                     </Button>
                     <TextBox x:Name="StringTextBox" FontSize="22" MinHeight="42" VerticalContentAlignment="Center"
-                             AutomationProperties.Name="顯示文字" KeyDown="StringTextBox_KeyDown"
-                             FontFamily="{Binding MainDisplayData.TextFont}"
-                             FontWeight="{Binding MainDisplayData.TextFontBold, Converter={local:BoolToBoldConverter}}"
-                             FontStyle="{Binding MainDisplayData.TextFontItalic, Converter={local:BoolToItalicConverter}}"
-                             TextDecorations="{Binding MainDisplayData.TextFontUnderline, Converter={local:BoolToUnderlineConverter}}"
-                             Text="{Binding MainDisplayData.TextString, UpdateSourceTrigger=PropertyChanged}"/>
+                             AutomationProperties.Name="顯示文字"
+                             FontFamily="{Binding Settings.Font}"
+                             FontWeight="{Binding Settings.FontBold, Converter={local:BoolToBoldConverter}}"
+                             FontStyle="{Binding Settings.FontItalic, Converter={local:BoolToItalicConverter}}"
+                             TextDecorations="{Binding Settings.FontUnderline, Converter={local:BoolToUnderlineConverter}}"
+                             Text="{Binding TextString, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding ShowTextCommand}"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </DockPanel>
             </StackPanel>
         </Border>
@@ -70,7 +74,7 @@
                         <TextBlock Text="字型" Margin="0,0,0,6"/>
                         <ComboBox ItemsSource="{Binding Source={StaticResource Fonts}}" IsEditable="True" IsReadOnly="True"
                                   AutomationProperties.Name="字型" VirtualizingPanel.IsVirtualizing="True"
-                                  Text="{Binding MainDisplayData.TextFont, Mode=TwoWay}">
+                                  Text="{Binding Settings.Font, Mode=TwoWay}">
                             <ComboBox.ItemsPanel>
                                 <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
                             </ComboBox.ItemsPanel>
@@ -81,8 +85,8 @@
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="0,0,10,0">
                         <TextBlock Text="大小" Margin="0,0,0,6"/>
-                        <ComboBox IsEditable="True" PreviewTextInput="FontSizeComboBox_PreviewTextInput"
-                                  AutomationProperties.Name="字型大小" Text="{Binding MainDisplayData.TextFontSize, Mode=TwoWay}">
+                        <ComboBox IsEditable="True" LostKeyboardFocus="FontSize_LostKeyboardFocus"
+                                  AutomationProperties.Name="字型大小" Text="{Binding Settings.FontSize, Mode=TwoWay}">
                             <ComboBoxItem>8</ComboBoxItem>
                             <ComboBoxItem>9</ComboBoxItem>
                             <ComboBoxItem>10</ComboBoxItem>
@@ -104,36 +108,36 @@
                     </StackPanel>
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,8,0">
                         <ToggleButton ToolTip="粗體" AutomationProperties.Name="粗體" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
-                                      IsChecked="{Binding MainDisplayData.TextFontBold}">
+                                      IsChecked="{Binding Settings.FontBold}">
                             <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DD;"/>
                         </ToggleButton>
                         <ToggleButton ToolTip="斜體" AutomationProperties.Name="斜體" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
-                                      IsChecked="{Binding MainDisplayData.TextFontItalic}">
+                                      IsChecked="{Binding Settings.FontItalic}">
                             <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DB;"/>
                         </ToggleButton>
                         <ToggleButton ToolTip="底線" AutomationProperties.Name="底線" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
-                                      IsChecked="{Binding MainDisplayData.TextFontUnderline}">
+                                      IsChecked="{Binding Settings.FontUnderline}">
                             <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DC;"/>
                         </ToggleButton>
                     </StackPanel>
                     <StackPanel Grid.Column="3">
                         <TextBlock Text="文字色彩" Margin="0,0,0,6"/>
                         <ComboBox ItemsSource="{Binding Source={StaticResource Colors}}" ItemTemplate="{StaticResource ColorItem}"
-                                  AutomationProperties.Name="文字色彩" SelectedItem="{Binding MainDisplayData.TextFontColor}"/>
+                                  AutomationProperties.Name="文字色彩" SelectedItem="{Binding Settings.FontColor}"/>
                     </StackPanel>
                 </Grid>
                 <Separator Margin="0,14,0,12"/>
                 <DockPanel>
-                    <CheckBox Content="外框" IsChecked="{Binding MainDisplayData.TextOutline}" VerticalAlignment="Center" Margin="0,0,24,0"/>
-                    <DockPanel IsEnabled="{Binding MainDisplayData.TextOutline}">
+                    <CheckBox Content="外框" IsChecked="{Binding Settings.Outline}" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                    <DockPanel IsEnabled="{Binding Settings.Outline}">
                         <ComboBox Width="172" ItemsSource="{Binding Source={StaticResource Colors}}" ItemTemplate="{StaticResource ColorItem}"
-                                  AutomationProperties.Name="外框色彩" SelectedItem="{Binding MainDisplayData.TextOutlineColor}"/>
+                                  AutomationProperties.Name="外框色彩" SelectedItem="{Binding Settings.OutlineColor}"/>
                         <TextBlock Text="寬度" VerticalAlignment="Center" Margin="24,0,12,0"/>
-                        <TextBlock DockPanel.Dock="Right" Text="{Binding MainDisplayData.TextOutlineWidth}" Width="30"
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Settings.OutlineWidth}" Width="30"
                                    VerticalAlignment="Center" TextAlignment="Right"/>
                         <Slider Minimum="1" Maximum="20" IsSnapToTickEnabled="True" SmallChange="1" LargeChange="1"
                                 AutomationProperties.Name="外框寬度" AutoToolTipPlacement="TopLeft"
-                                VerticalAlignment="Center" Value="{Binding MainDisplayData.TextOutlineWidth}"/>
+                                VerticalAlignment="Center" Value="{Binding Settings.OutlineWidth}"/>
                     </DockPanel>
                 </DockPanel>
             </StackPanel>
@@ -141,11 +145,11 @@
         <TextBlock Style="{StaticResource Section}" Text="經節設定"/>
         <Border Style="{StaticResource Card}" Padding="18,5">
             <StackPanel>
-                <CheckBox Style="{StaticResource Switch}" Content="自動偵測剪貼簿中的聖經章節" IsChecked="{Binding MainDisplayData.AutoDetect}"/>
+                <CheckBox Style="{StaticResource Switch}" Content="自動偵測剪貼簿中的聖經章節" IsChecked="{Binding Settings.AutoDetect}"/>
                 <Separator/>
-                <CheckBox Style="{StaticResource Switch}" Content="聖經書名中英對照" IsChecked="{Binding MainDisplayData.CECompare}"/>
+                <CheckBox Style="{StaticResource Switch}" Content="聖經書名中英對照" IsChecked="{Binding Settings.CECompare}"/>
                 <Separator/>
-                <CheckBox Style="{StaticResource Switch}" Content="顯示聖經節數" IsChecked="{Binding MainDisplayData.ShowVerse}"/>
+                <CheckBox Style="{StaticResource Switch}" Content="顯示聖經節數" IsChecked="{Binding Settings.ShowVerse}"/>
             </StackPanel>
         </Border>
     </StackPanel>

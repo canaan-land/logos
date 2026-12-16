@@ -1,19 +1,18 @@
 ﻿using System;
-using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace Logos
 {
-    public partial class Bible
+    public static partial class BibleParser
     {
         private readonly struct BookStruct
         {
             public readonly string TChinese;
             public readonly string English;
-            public readonly string Alternative;
+            public readonly string? Alternative;
             public readonly bool SingleChapter;
 
-            public BookStruct(string tc, string en, string alt, bool sinChap) =>
+            public BookStruct(string tc, string en, string? alt, bool sinChap) =>
                 (TChinese, English, Alternative, SingleChapter) = (tc, en, alt, sinChap);
         }
 
@@ -87,51 +86,28 @@ namespace Logos
             new("啟", "Rev", null, false)
         ];
 
-        public static bool Parse(ref string strText, DisplayData displayData)
+        // Match only the leading reference. The copied passage can follow it.
+        [GeneratedRegex(@"^\s*\(?\s*(?<book>[^\s()]{1,5})[ \t]+(?<chapter>[1-9][0-9]{0,2}):(?<verse>[1-9][0-9]{0,2})(?![0-9:])")]
+        private static partial Regex ReferencePattern();
+
+        public static bool TryFormat(string? input, bool bilingual, bool showVerse, out string result)
         {
-            string strToParse = strText.TrimStart(' ', '(');
+            result = string.Empty;
+            if (string.IsNullOrWhiteSpace(input)) return false;
 
-            string bookTC = new([.. strToParse.TakeWhile(c => !char.IsWhiteSpace(c))]);
-            BookStruct sBook = Array.Find(BookList, b => b.TChinese.Equals(bookTC));
-            if (sBook.TChinese is null)
-            {
-                return false;
-            }
+            var match = ReferencePattern().Match(input);
+            if (!match.Success) return false;
 
-            Regex regex = regexBible();
-            Match match = regex.Match(strToParse);
-            if (!match.Success)
-            {
-                return false;
-            }
-            strToParse = match.Value;
+            var name = match.Groups["book"].Value;
+            var book = Array.Find(BookList, b => b.TChinese == name || b.Alternative == name);
+            var chapter = match.Groups["chapter"].Value;
+            if (book.TChinese is null || (book.SingleChapter && chapter != "1")) return false;
 
-            if (displayData.CECompare)
-            {
-                strToParse = strToParse.Insert(strToParse.IndexOf(' '), ' ' + sBook.English);
-            }
-
-            if (!displayData.ShowVerse)
-            {
-                strToParse = strToParse[..strToParse.IndexOf(':')];
-            }
-
-            if (sBook.Alternative is not null)
-            {
-                strToParse = strToParse.Replace(sBook.TChinese, sBook.Alternative);
-            }
-
-            if (sBook.SingleChapter && !displayData.ShowVerse)
-            {
-                strToParse = strToParse.Replace(" 1", "");
-            }
-
-            strText = strToParse;
-
+            result = book.Alternative ?? book.TChinese;
+            if (bilingual) result += " " + book.English;
+            if (showVerse || !book.SingleChapter) result += " " + chapter;
+            if (showVerse) result += ":" + match.Groups["verse"].Value;
             return true;
         }
-
-        [GeneratedRegex("^.+ \\d+:\\d+")]
-        private static partial Regex regexBible();
     }
 }

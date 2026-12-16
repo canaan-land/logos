@@ -6,7 +6,7 @@ namespace Logos
     /// AboutContent.xaml 的互動邏輯
     /// </summary>
     public partial class AboutContent : UserControl
-    {       
+    {
         public AboutContent()
         {
             InitializeComponent();

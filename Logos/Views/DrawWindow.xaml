@@ -1,0 +1,11 @@
+﻿<Window x:Class="Logos.DrawWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="繪圖" WindowStyle="None" WindowStartupLocation="Manual"
+        Topmost="True" ResizeMode="NoResize" ShowInTaskbar="False">
+    <InkCanvas x:Name="DrawPanel" EditingMode="Ink" UseCustomCursor="True">
+        <InkCanvas.Cursor>
+            <Cursor>pack://application:,,,/Logos;component/Resources/pen.cur</Cursor>
+        </InkCanvas.Cursor>
+    </InkCanvas>
+</Window>

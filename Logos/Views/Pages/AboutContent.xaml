@@ -5,7 +5,7 @@
     <StackPanel>
         <Border Style="{StaticResource Card}" Padding="24">
             <StackPanel Orientation="Horizontal">
-                <Image Source="Resources/logos.png" Width="72" Height="72"/>
+                <Image Source="/Logos;component/Resources/Images/logos.png" Width="72" Height="72"/>
                 <StackPanel VerticalAlignment="Center" Margin="20,0,0,0">
                     <TextBlock Text="{Binding ProductName}" FontSize="24" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding ProductVersion, StringFormat=版本 {0}}" Margin="0,4,0,0"
@@ -44,7 +44,7 @@
             </Grid>
         </Border>
         <Border Background="#292929" CornerRadius="8" Padding="12,0" HorizontalAlignment="Left" Margin="0,12,0,0">
-            <Image Source="Resources/GPS.png" Height="120" Stretch="Uniform"/>
+            <Image Source="/Logos;component/Resources/Images/GPS.png" Height="120" Stretch="Uniform"/>
         </Border>
     </StackPanel>
 </UserControl>

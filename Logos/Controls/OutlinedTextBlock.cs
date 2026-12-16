@@ -97,9 +97,9 @@ namespace Logos
           typeof(OutlinedTextBlock),
           new FrameworkPropertyMetadata(TextWrapping.NoWrap, OnFormattedTextUpdated));
 
-        private FormattedText _FormattedText;
-        private Geometry _TextGeometry;
-        private Pen _Pen;
+        private FormattedText? _FormattedText;
+        private Geometry? _TextGeometry;
+        private Pen? _Pen;
 
         public Brush Fill
         {
@@ -247,6 +247,16 @@ namespace Logos
             outlinedTextBlock.InvalidateVisual();
         }
 
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            _FormattedText = null;
+            _TextGeometry = null;
+            InvalidateMeasure();
+            InvalidateVisual();
+        }
+
+        [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(_FormattedText))]
         private void EnsureFormattedText()
         {
             if (_FormattedText is not null)

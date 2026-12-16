@@ -13,26 +13,23 @@ namespace Logos
         {
             InitializeComponent();
 
-            DisplayText.RenderTransform = new TranslateTransform(prevX, prevY);
+            DisplayText.RenderTransform = new TranslateTransform();
+            DisplayText.LostMouseCapture += (_, _) => savedPosition = null;
         }
 
         private Point? savedPosition;
-        private double prevX, prevY;
 
         private void DisplayText_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            var control = sender as UIElement;
-            savedPosition = e.GetPosition(Parent as UIElement);
+            var control = (UIElement)sender;
+            savedPosition = e.GetPosition(this);
             control.CaptureMouse();
         }
 
         private void DisplayText_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             savedPosition = null;
-            var control = sender as UIElement;
-            var transform = control.RenderTransform as TranslateTransform;
-            prevX = transform.X;
-            prevY = transform.Y;
+            var control = (UIElement)sender;
             control.ReleaseMouseCapture();
         }
 
@@ -40,43 +37,36 @@ namespace Logos
         {
             if (savedPosition.HasValue)
             {
-                Point currentPosition = e.GetPosition(Parent as UIElement);
+                Point currentPosition = e.GetPosition(this);
                 if (currentPosition.Equals(savedPosition.Value))
                 {
                     return;
                 }
-                var control = sender as UIElement;
-                var transform = control.RenderTransform as TranslateTransform;
+                var control = (UIElement)sender;
+                var transform = (TranslateTransform)control.RenderTransform;
                 transform.X += currentPosition.X - savedPosition.Value.X;
                 transform.Y += currentPosition.Y - savedPosition.Value.Y;
                 savedPosition = currentPosition;
             }
         }
 
-        private void DisplayText_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            (DataContext as MainWindow).MainDisplayData.IsTextDisplay = false;
-        }
-
         private void DisplayText_MouseWheel(object sender, MouseWheelEventArgs e)
         {
-            var control = sender as FrameworkElement;
-            var displayData = (DataContext as MainWindow).MainDisplayData;
-            if (e.Delta > 0 || (e.Delta < 0 && displayData.TextFontSize > 10))
+            var control = (FrameworkElement)sender;
+            var displayData = ((MainViewModel)DataContext).Settings;
+            if (control.ActualWidth > 0 && control.ActualHeight > 0)
             {
                 Point pointOld = e.GetPosition(control);
                 double ratioX = pointOld.X / control.ActualWidth;
                 double ratioY = pointOld.Y / control.ActualHeight;
-                displayData.TextFontSize += e.Delta / 120 * 6;
+                displayData.FontSize += e.Delta / 120.0 * 6;
                 control.UpdateLayout();
                 Point pointNew = new(
                         control.ActualWidth * ratioX, control.ActualHeight * ratioY);
                 Vector pointDiff = Point.Subtract(pointNew, pointOld);
-                var transform = control.RenderTransform as TranslateTransform;
+                var transform = (TranslateTransform)control.RenderTransform;
                 transform.X -= pointDiff.X;
                 transform.Y -= pointDiff.Y;
-                prevX = transform.X;
-                prevY = transform.Y;
             }
         }
     }

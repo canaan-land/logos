@@ -11,17 +11,17 @@
                     <TextBlock Text="畫筆色彩" VerticalAlignment="Center"/>
                     <ComboBox HorizontalAlignment="Right" Width="200" AutomationProperties.Name="畫筆色彩"
                               ItemsSource="{Binding Source={StaticResource Colors}}" ItemTemplate="{StaticResource ColorItem}"
-                              SelectedItem="{Binding MainDisplayData.DrawPenColor}"/>
+                              SelectedItem="{Binding Settings.PenColor}"/>
                 </DockPanel>
                 <Separator Margin="0,14"/>
                 <DockPanel>
                     <TextBlock Style="{StaticResource Glyph}" Text="&#xE8A4;"/>
                     <TextBlock Text="畫筆寬度" VerticalAlignment="Center"/>
-                    <TextBlock Text="{Binding MainDisplayData.DrawPenWidth}" DockPanel.Dock="Right"
+                    <TextBlock Text="{Binding Settings.PenWidth}" DockPanel.Dock="Right"
                                Width="38" TextAlignment="Right" VerticalAlignment="Center"/>
                     <Slider Minimum="2" Maximum="50" SmallChange="1" LargeChange="1" AutoToolTipPlacement="TopLeft"
                             IsSnapToTickEnabled="True" AutomationProperties.Name="畫筆寬度" MaxWidth="360"
-                            Margin="40,0,0,0" VerticalAlignment="Center" Value="{Binding MainDisplayData.DrawPenWidth}"/>
+                            Margin="40,0,0,0" VerticalAlignment="Center" Value="{Binding Settings.PenWidth}"/>
                 </DockPanel>
             </StackPanel>
         </Border>
@@ -29,30 +29,19 @@
         <DockPanel>
             <Border Style="{StaticResource Card}" Background="White" Width="100" Height="100"
                     DockPanel.Dock="Left" Margin="0,0,20,0" CornerRadius="0" Padding="0">
-                <Ellipse Fill="{Binding MainDisplayData.DrawPenColor}"
+                <Ellipse Fill="{Binding Settings.PenColor}"
                          Stroke="#40000000" StrokeThickness="0.5"
-                         Width="{Binding MainDisplayData.DrawPenWidth}" Height="{Binding MainDisplayData.DrawPenWidth}"/>
+                         Width="{Binding Settings.PenWidth}" Height="{Binding Settings.PenWidth}"/>
             </Border>
             <StackPanel VerticalAlignment="Center">
-                <Grid HorizontalAlignment="Left">
-                    <Grid.Style>
-                        <Style TargetType="Grid">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding MainDisplayData.IsTextDisplay}" Value="True">
-                                    <Setter Property="IsEnabled" Value="False"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Grid.Style>
-                    <Button Style="{DynamicResource AccentButtonStyle}" MinWidth="128" MinHeight="36"
-                            Command="{Binding DrawCommand}" Content="開始繪圖"/>
-                </Grid>
+                <Button HorizontalAlignment="Left" Style="{DynamicResource AccentButtonStyle}" MinWidth="128" MinHeight="36"
+                        Command="{Binding DrawCommand}" Content="開始繪圖"/>
                 <TextBlock Margin="0,9,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="Text" Value="按 Esc 結束繪圖"/>
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding MainDisplayData.IsTextDisplay}" Value="True">
+                                <DataTrigger Binding="{Binding IsTextDisplay}" Value="True">
                                     <Setter Property="Text" Value="請先按 Esc 隱藏文字，再開始繪圖"/>
                                 </DataTrigger>
                             </Style.Triggers>

@@ -4,8 +4,8 @@
         Title="Logos" ThemeMode="System" WindowStartupLocation="CenterScreen"
         MinWidth="840" MinHeight="540"
         FontFamily="Segoe UI Variable Text, Microsoft JhengHei UI" FontSize="14"
-        UseLayoutRounding="True" DataContext="{Binding RelativeSource={RelativeSource Self}}"
-        Closing="MainWindow_Closing">
+        UseLayoutRounding="True"
+        xmlns:local="clr-namespace:Logos">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="56" GlassFrameThickness="1" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
@@ -53,7 +53,7 @@
         </Border>
         <DockPanel Margin="12,12,12,0">
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,10,0,24">
-                <Image Source="Resources/logos.png" Width="40" Height="40"/>
+                <Image Source="/Logos;component/Resources/Images/logos.png" Width="40" Height="40"/>
                 <TextBlock Text="{Binding ProductName}" Margin="12,0,0,0" VerticalAlignment="Center"
                            FontSize="22" FontWeight="SemiBold"/>
             </StackPanel>
@@ -108,10 +108,10 @@
                         </Setter>
                     </Style>
                 </ListBox.ItemContainerStyle>
-                <ListBoxItem Tag="&#xE8D2;" Content="文字"/>
-                <ListBoxItem Grid.Row="1" Tag="&#xED63;" Content="繪圖"/>
-                <ListBoxItem Grid.Row="3" Tag="&#xE713;" Content="設定"/>
-                <ListBoxItem Grid.Row="4" Tag="&#xE946;" Content="關於"/>
+                <ListBoxItem x:Name="TextItem" DataContext="{x:Static local:PageId.Text}" Tag="&#xE8D2;" Content="文字"/>
+                <ListBoxItem Grid.Row="1" DataContext="{x:Static local:PageId.Draw}" Tag="&#xED63;" Content="繪圖"/>
+                <ListBoxItem Grid.Row="3" DataContext="{x:Static local:PageId.Settings}" Tag="&#xE713;" Content="設定"/>
+                <ListBoxItem Grid.Row="4" DataContext="{x:Static local:PageId.About}" Tag="&#xE946;" Content="關於"/>
             </ListBox>
         </DockPanel>
         <DockPanel Grid.Column="1" Margin="1,0,0,0">
