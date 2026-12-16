@@ -4,6 +4,14 @@
              xmlns:local="clr-namespace:Logos" Loaded="TextContent_Loaded">
     <UserControl.Resources>
         <ObjectDataProvider x:Key="Fonts" ObjectType="{x:Type local:InstalledFonts}" MethodName="GetList"/>
+        <Style x:Key="FormatGlyph" TargetType="TextBlock" BasedOn="{StaticResource Glyph}">
+            <Setter Property="Margin" Value="0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
     <StackPanel>
         <Border Style="{StaticResource Card}">
@@ -23,6 +31,7 @@
                                     <Setter Property="Text" Value="顯示文字"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding MainDisplayData.IsTextDisplay}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
                                             <Setter Property="Text" Value="隱藏文字"/>
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -96,15 +105,15 @@
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,8,0">
                         <ToggleButton ToolTip="粗體" AutomationProperties.Name="粗體" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
                                       IsChecked="{Binding MainDisplayData.TextFontBold}">
-                            <TextBlock Style="{StaticResource Glyph}" Margin="0" Text="&#xE8DD;"/>
+                            <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DD;"/>
                         </ToggleButton>
                         <ToggleButton ToolTip="斜體" AutomationProperties.Name="斜體" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
                                       IsChecked="{Binding MainDisplayData.TextFontItalic}">
-                            <TextBlock Style="{StaticResource Glyph}" Margin="0" Text="&#xE8DB;"/>
+                            <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DB;"/>
                         </ToggleButton>
                         <ToggleButton ToolTip="底線" AutomationProperties.Name="底線" Width="36" Height="32" Padding="0" Margin="0,0,4,0"
                                       IsChecked="{Binding MainDisplayData.TextFontUnderline}">
-                            <TextBlock Style="{StaticResource Glyph}" Margin="0" Text="&#xE8DC;"/>
+                            <TextBlock Style="{StaticResource FormatGlyph}" Text="&#xE8DC;"/>
                         </ToggleButton>
                     </StackPanel>
                     <StackPanel Grid.Column="3">

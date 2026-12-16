@@ -42,6 +42,7 @@ namespace Logos
                 MainDisplayData.Params = sParams;
             }
 
+            ApplyTheme();
             MenuList.SelectedIndex = 0;
 
             clipboard.ClipboardChanged += ClipboardChanged;
@@ -59,6 +60,11 @@ namespace Logos
             int preference = DWMWCP_ROUND;
             DwmSetWindowAttribute(new WindowInteropHelper(this).Handle,
                 DWMWA_WINDOW_CORNER_PREFERENCE, ref preference, sizeof(int));
+
+            // Measure the initial page once, without adding a native title bar to the custom frame.
+            LayoutRoot.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            Width = Math.Ceiling(LayoutRoot.DesiredSize.Width);
+            Height = Math.Ceiling(LayoutRoot.DesiredSize.Height);
         }
 
         private void Minimize_Click(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
@@ -82,9 +88,37 @@ namespace Logos
                 {
                     0 => new TextContent() { DataContext = this },
                     1 => new DrawContent() { DataContext = this },
-                    2 => new AboutContent() { DataContext = this },
+                    2 => new SettingsContent() { DataContext = this },
+                    3 => new AboutContent() { DataContext = this },
                     _ => null
                 };
+        }
+
+        public string SelectedTheme
+        {
+            get => MainDisplayData.Params.Theme;
+            set
+            {
+                if (value is not ("System" or "Light" or "Dark") || value == SelectedTheme)
+                    return;
+
+                MainDisplayData.Params.Theme = value;
+                ApplyTheme();
+                SaveSettings();
+            }
+        }
+
+        private void ApplyTheme()
+        {
+            // WPF still marks the programmatic ThemeMode API as experimental.
+#pragma warning disable WPF0001
+            ThemeMode = SelectedTheme switch
+            {
+                "Light" => ThemeMode.Light,
+                "Dark" => ThemeMode.Dark,
+                _ => ThemeMode.System
+            };
+#pragma warning restore WPF0001
         }
 
         private static void Slider_MouseWheel(object sender, MouseWheelEventArgs e)
@@ -174,7 +208,11 @@ namespace Logos
         {
             Undisplay();
             StopDraw();
+            SaveSettings();
+        }
 
+        private void SaveSettings()
+        {
             string strJson = JsonSerializer.Serialize(MainDisplayData.Params);
             File.WriteAllText(strJsonPath, strJson);
         }

@@ -7,6 +7,8 @@ namespace Logos
 {
     public class Parameters
     {
+        [JsonPropertyName("theme")]
+        public string Theme { get; set; } = "System";
         [JsonPropertyName("font")]
         public string Font { get; set; }
         [JsonPropertyName("fontSize")]
@@ -226,6 +228,7 @@ namespace Logos
             get => parameters;
             set
             {
+                parameters.Theme = value.Theme is "Light" or "Dark" ? value.Theme : "System";
                 TextFont = value.Font;
                 TextFontSize = value.FontSize;
                 TextFontBold = value.FontBold;
