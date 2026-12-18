@@ -15,7 +15,7 @@
             <Setter Property="Height" Value="32"/>
             <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
             <Setter Property="FontSize" Value="10"/>
-            <Setter Property="Foreground" Value="#3689D6"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}"/>
             <Setter Property="Template">
@@ -128,7 +128,6 @@
             <Button Click="MaximizeRestore_Click">
                 <Button.Style>
                     <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
-                        <Setter Property="Foreground" Value="#129A8A"/>
                         <Setter Property="Content" Value="&#xE922;"/>
                         <Setter Property="ToolTip" Value="最大化"/>
                         <Style.Triggers>
@@ -143,7 +142,6 @@
             <Button Content="&#xE8BB;" ToolTip="關閉" Click="Close_Click">
                 <Button.Style>
                     <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
-                        <Setter Property="Foreground" Value="#E55358"/>
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter Property="Background" Value="#C42B1C"/>
