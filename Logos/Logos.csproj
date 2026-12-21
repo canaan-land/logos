@@ -4,7 +4,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
     <UseWPF>true</UseWPF>
-    <Version>5.0.0</Version>
+    <Version>5.1.0</Version>
     <Authors>Joseph Chen</Authors>
     <Company>迦南地</Company>
     <Copyright>© 2020-2026 GPS刻影工作室</Copyright>
