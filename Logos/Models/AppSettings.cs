@@ -5,6 +5,19 @@ namespace Logos
 {
     public enum AppTheme { System, Light, Dark }
 
+    // Top-left of the text relative to the full projection surface, independent of DPI.
+    public readonly record struct DisplayPosition(double X, double Y)
+    {
+        public static DisplayPosition Default => new(0.5, 0);
+
+        public static double Constrain(double offset, double surface, double text)
+        {
+            // Oversized text can still be panned from its first character to its last.
+            double remaining = surface - text;
+            return Math.Clamp(offset, Math.Min(0, remaining), Math.Max(0, remaining));
+        }
+    }
+
     public partial class AppSettings : ObservableObject
     {
         public const double MinimumFontSize = 8;
@@ -13,6 +26,7 @@ namespace Logos
         [ObservableProperty] public partial AppTheme Theme { get; set; }
         [ObservableProperty] public partial bool ClearClipboard { get; set; }
         [ObservableProperty] public partial string Monitor { get; set; } = "";
+        [ObservableProperty] public partial DisplayPosition DisplayPosition { get; set; } = DisplayPosition.Default;
         [ObservableProperty] public partial string Font { get; set; } = "微軟正黑體";
         public double FontSize
         {

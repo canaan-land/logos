@@ -50,7 +50,29 @@ public class SettingsTests
         Assert.AreEqual(5, settings.PenWidth);
         Assert.IsTrue(settings.AutoDetect);
         Assert.IsFalse(settings.ClearClipboard);
+        Assert.AreEqual(new DisplayPosition(0.5, 0), settings.DisplayPosition);
     }
+
+    [TestMethod]
+    public void LastDisplayPositionSurvivesReload()
+    {
+        using var folder = new TestFolder();
+        var store = new SettingsService(folder.FilePath);
+        var settings = new AppSettings { DisplayPosition = new(0.25, 0.75) };
+        Assert.IsTrue(store.TrySave(settings));
+        settings.DisplayPosition = new(0.125, 0.625);
+        Assert.IsTrue(store.TrySave(settings));
+        Assert.AreEqual(settings.DisplayPosition, store.Load().DisplayPosition);
+    }
+
+    [DataTestMethod]
+    [DataRow(250, 800, 200, 250)]
+    [DataRow(750, 800, 200, 600)]
+    [DataRow(-50, 800, 200, 0)]
+    [DataRow(-500, 800, 1200, -400)]
+    [DataRow(-100, 800, 1200, -100)]
+    public void DisplayPositionStaysReachable(int offset, int surface, int text, int expected) =>
+        Assert.AreEqual((double)expected, DisplayPosition.Constrain(offset, surface, text));
 
     [TestMethod]
     public void PartialSettingsKeepOldNamesAndValidateRanges()

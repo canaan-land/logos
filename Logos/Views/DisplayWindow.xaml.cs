@@ -1,73 +1,94 @@
-﻿using System.Windows;
+using System;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 
-namespace Logos
+namespace Logos;
+
+public partial class DisplayWindow : Window
 {
-    /// <summary>
-    /// DisplayWindow.xaml 的互動邏輯
-    /// </summary>
-    public partial class DisplayWindow : Window
+    private readonly TranslateTransform translation = new();
+    private readonly DispatcherTimer zoomTimer = new() { Interval = TimeSpan.FromMilliseconds(300) };
+    private Point? dragOrigin;
+    private DisplayPosition? pending;
+
+    public DisplayWindow()
     {
-        public DisplayWindow()
+        InitializeComponent();
+        DisplayText.RenderTransform = translation;
+        Surface.SizeChanged += (_, _) => RestorePosition();
+        DisplayText.SizeChanged += (_, _) => RestorePosition();
+        Loaded += (_, _) => RestorePosition();
+        DisplayText.LostMouseCapture += (_, _) =>
         {
-            InitializeComponent();
+            dragOrigin = null;
+            SavePosition();
+        };
+        zoomTimer.Tick += (_, _) => SavePosition();
+    }
 
-            DisplayText.RenderTransform = new TranslateTransform();
-            DisplayText.LostMouseCapture += (_, _) => savedPosition = null;
-        }
+    private void RestorePosition()
+    {
+        if (DataContext is not MainViewModel model) return;
+        var position = pending ?? model.Settings.DisplayPosition;
+        Place(position.X * Surface.ActualWidth, position.Y * Surface.ActualHeight);
+    }
 
-        private Point? savedPosition;
+    private void Place(double x, double y)
+    {
+        translation.X = DisplayPosition.Constrain(x, Surface.ActualWidth, DisplayText.ActualWidth);
+        translation.Y = DisplayPosition.Constrain(y, Surface.ActualHeight, DisplayText.ActualHeight);
+    }
 
-        private void DisplayText_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            var control = (UIElement)sender;
-            savedPosition = e.GetPosition(this);
-            control.CaptureMouse();
-        }
+    private void MoveTo(double x, double y)
+    {
+        if (Surface.ActualWidth <= 0 || Surface.ActualHeight <= 0) return;
+        Place(x, y);
+        pending = new DisplayPosition(translation.X / Surface.ActualWidth, translation.Y / Surface.ActualHeight);
+    }
 
-        private void DisplayText_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            savedPosition = null;
-            var control = (UIElement)sender;
-            control.ReleaseMouseCapture();
-        }
+    private void SavePosition()
+    {
+        zoomTimer.Stop();
+        if (pending is not DisplayPosition position || DataContext is not MainViewModel model) return;
+        pending = null;
+        model.Settings.DisplayPosition = position;
+    }
 
-        private void DisplayText_MouseMove(object sender, MouseEventArgs e)
-        {
-            if (savedPosition.HasValue)
-            {
-                Point currentPosition = e.GetPosition(this);
-                if (currentPosition.Equals(savedPosition.Value))
-                {
-                    return;
-                }
-                var control = (UIElement)sender;
-                var transform = (TranslateTransform)control.RenderTransform;
-                transform.X += currentPosition.X - savedPosition.Value.X;
-                transform.Y += currentPosition.Y - savedPosition.Value.Y;
-                savedPosition = currentPosition;
-            }
-        }
+    protected override void OnClosed(EventArgs e)
+    {
+        SavePosition();
+        base.OnClosed(e);
+    }
 
-        private void DisplayText_MouseWheel(object sender, MouseWheelEventArgs e)
-        {
-            var control = (FrameworkElement)sender;
-            var displayData = ((MainViewModel)DataContext).Settings;
-            if (control.ActualWidth > 0 && control.ActualHeight > 0)
-            {
-                Point pointOld = e.GetPosition(control);
-                double ratioX = pointOld.X / control.ActualWidth;
-                double ratioY = pointOld.Y / control.ActualHeight;
-                displayData.FontSize += e.Delta / 120.0 * 6;
-                control.UpdateLayout();
-                Point pointNew = new(
-                        control.ActualWidth * ratioX, control.ActualHeight * ratioY);
-                Vector pointDiff = Point.Subtract(pointNew, pointOld);
-                var transform = (TranslateTransform)control.RenderTransform;
-                transform.X -= pointDiff.X;
-                transform.Y -= pointDiff.Y;
-            }
-        }
+    private void DisplayText_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (DisplayText.CaptureMouse())
+            dragOrigin = e.GetPosition(DisplayText);
+    }
+
+    private void DisplayText_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) =>
+        DisplayText.ReleaseMouseCapture();
+
+    private void DisplayText_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (dragOrigin is not Point origin) return;
+        var cursor = e.GetPosition(Surface);
+        MoveTo(cursor.X - origin.X, cursor.Y - origin.Y);
+    }
+
+    private void DisplayText_MouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (DisplayText.ActualWidth <= 0 || DisplayText.ActualHeight <= 0) return;
+        var cursor = e.GetPosition(Surface);
+        var point = e.GetPosition(DisplayText);
+        double ratioX = point.X / DisplayText.ActualWidth;
+        double ratioY = point.Y / DisplayText.ActualHeight;
+        ((MainViewModel)DataContext).Settings.FontSize += e.Delta / 120.0 * 6;
+        DisplayText.UpdateLayout();
+        MoveTo(cursor.X - DisplayText.ActualWidth * ratioX, cursor.Y - DisplayText.ActualHeight * ratioY);
+        zoomTimer.Stop();
+        zoomTimer.Start();
     }
 }

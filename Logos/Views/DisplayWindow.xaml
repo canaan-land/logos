@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         Title="DisplayWindow" Height="450" Width="800" WindowStyle="None" AllowsTransparency="True"
         Background="Transparent" Topmost="True" WindowStartupLocation="Manual" ResizeMode="NoResize" ShowInTaskbar="False">
-    <Canvas HorizontalAlignment="Center" VerticalAlignment="Top" >
+    <Canvas x:Name="Surface">
         <local:OutlinedTextBlock x:Name="DisplayText"
                    Text="{Binding Path=TextString}"
                    FontFamily="{Binding Path=Settings.Font}"

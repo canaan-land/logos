@@ -37,7 +37,8 @@ namespace Logos
                 UpdateClipboardListener();
             if (e.PropertyName == nameof(AppSettings.Theme))
                 ThemeService.Apply(this, model.Settings.Theme);
-            if (e.PropertyName is nameof(AppSettings.Theme) or nameof(AppSettings.ClearClipboard) or nameof(AppSettings.Monitor))
+            if (e.PropertyName is nameof(AppSettings.Theme) or nameof(AppSettings.ClearClipboard)
+                or nameof(AppSettings.Monitor) or nameof(AppSettings.DisplayPosition))
                 SaveSettings();
         }
 
